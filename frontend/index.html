@@ -1,0 +1,55 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F8F2">
+  <meta name="description" content="A calm, clear view of your EV charging network.">
+  <title>Overview · Grove Charge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="Grove Charge home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27V14m0 7c-7 0-11-4-11-11 7 0 11 4 11 11Zm0-5c0-6 3-10 10-11 1 7-3 11-10 11Z"/></svg></span>
+        <span class="brand-name">grove<span>charge</span></span>
+      </a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="primary-nav">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link" href="#stations" data-page="stations"><span class="nav-icon">⌖</span>Charging stations</a>
+        <a class="nav-link" href="#customers" data-page="customers"><span class="nav-icon">♙</span>Customers</a>
+        <a class="nav-link" href="#vehicles" data-page="vehicles"><span class="nav-icon">▱</span>Vehicles</a>
+        <a class="nav-link" href="#reservations" data-page="reservations"><span class="nav-icon">▦</span>Reservations</a>
+        <a class="nav-link" href="#sessions" data-page="sessions"><span class="nav-icon">◷</span>Charging sessions</a>
+        <a class="nav-link" href="#payments" data-page="payments"><span class="nav-icon">◇</span>Payments</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-dot"></span><div><strong>All systems operational</strong><span>Network status</span></div></div>
+        <button class="profile-button" type="button"><span class="avatar">AM</span><span class="profile-copy"><strong>xyz</strong><small>Workspace admin</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="topbar-title">Overview</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="icon-button" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4"/></svg><i></i></button><span class="avatar top-avatar">AM</span></div>
+      </header>
+      <div class="page-wrap">
+        <section class="page-heading"><div><p class="eyebrow" id="page-eyebrow">YOUR NETWORK AT A GLANCE</p><h1 id="page-title">Good morning, Alex <span class="wave">✳</span></h1><p class="page-subtitle" id="page-subtitle">Here’s what’s happening across your charging network today.</p></div><button class="date-filter" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Last 30 days</span><span class="chevron">⌄</span></button></section>
+        <section class="stats-grid" id="stats-grid" aria-label="Key statistics"></section>
+        <section class="content-grid">
+          <article class="panel activity-panel"><div class="panel-header"><div><p class="eyebrow">NETWORK PERFORMANCE</p><h2 id="chart-title">Energy delivered</h2></div><button class="select-button" type="button">Weekly <span>⌄</span></button></div><div class="chart-summary"><strong id="chart-total">24,860 <span>kWh</span></strong><span class="trend-pill">↗ 12.8%</span><span class="summary-note">vs. previous period</span></div><div class="chart" role="img" aria-label="Energy delivered trend over the last seven days"><div class="chart-grid"><span>4k</span><span>3k</span><span>2k</span><span>1k</span></div><svg class="chart-svg" viewBox="0 0 700 190" preserveAspectRatio="none"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#A8C9A5" stop-opacity=".30"/><stop offset="100%" stop-color="#A8C9A5" stop-opacity="0"/></linearGradient></defs><path class="area-path" d="M0 145 C42 132 48 122 95 128 S151 99 190 111 S246 92 285 104 S335 68 380 83 S438 76 475 86 S527 45 570 65 S635 34 700 22 V190 H0Z"/><path class="line-path" d="M0 145 C42 132 48 122 95 128 S151 99 190 111 S246 92 285 104 S335 68 380 83 S438 76 475 86 S527 45 570 65 S635 34 700 22"/><circle cx="700" cy="22" r="5"/></svg><div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></article>
+          <article class="panel availability-panel"><div class="panel-header"><div><p class="eyebrow">LIVE RIGHT NOW</p><h2>Station availability</h2></div><button class="more-button" type="button" aria-label="More options">···</button></div><div class="availability-body"><div class="donut" aria-label="76 percent available"><div><strong>76<span>%</span></strong><small>available</small></div></div><div class="legend"><div><i class="legend-dot available-dot"></i><span>Available</span><strong>38</strong></div><div><i class="legend-dot inuse-dot"></i><span>In use</span><strong>9</strong></div><div><i class="legend-dot offline-dot"></i><span>Offline</span><strong>3</strong></div></div></div><div class="availability-foot"><span class="status-live"></span>Updated just now</div></article>
+        </section>
+        <section class="panel table-panel"><div class="panel-header table-heading"><div><p class="eyebrow" id="table-eyebrow">A QUICK LOOK</p><h2 id="table-title">Recent charging sessions</h2></div><a class="text-link" id="view-all" href="#sessions">View all <span>→</span></a></div><div class="table-scroll"><table><thead><tr id="table-head"></tr></thead><tbody id="table-body"></tbody></table></div><div class="table-footer"><span id="table-count">Showing recent activity</span><div class="pagination"><button type="button" aria-label="Previous page" disabled>‹</button><button type="button" aria-label="Next page">›</button></div></div></section>
+        <footer class="page-footer"><span>© 2026 Grove Charge</span><span>Thoughtfully powering every journey <span class="footer-leaf">✳</span></span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
