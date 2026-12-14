@@ -256,7 +256,151 @@ document.querySelectorAll('.forgot-link').forEach(link => link.addEventListener(
   document.querySelector('#login-panel').hidden = true;
   document.querySelector('#forgot-panel').hidden = false;
 }));
-document.querySelectorAll('.login-form').forEach(form => form.addEventListener('submit', event => {
+
+const API_BASE_URL = 'http://localhost:3000/api';
+
+// Display errors inside the relevant form
+function showAuthError(element, message) {
+  element.textContent = message;
+  element.hidden = false;
+}
+
+// LOGIN: Admin and Member
+document.querySelectorAll('.login-form').forEach(form => {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const error = form.querySelector('.login-error');
+    error.hidden = true;
+
+    if (!form.reportValidity()) return;
+
+    const email = form.elements.email.value.trim();
+    const password = form.elements.password.value;
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email, password })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Login failed.');
+      }
+
+      // Never allow a Member to enter the Admin portal
+      if (result.user.role !== selectedLoginRole) {
+        throw new Error('This account does not belong to the selected login portal.');
+      }
+
+      currentSession = {
+        userId: result.user.userId,
+        name: result.user.name,
+        role: result.user.role
+      };
+
+      document.querySelector('#auth-screen').hidden = true;
+      document.querySelector('#app-shell').hidden = false;
+
+      renderPage('dashboard');
+      form.reset();
+
+    } catch (error) {
+      showAuthError(
+        error,
+        error.message || 'Unable to connect to the server.'
+      );
+    }
+  });
+});
+
+// MEMBER REGISTRATION
+document.querySelector('#registration-form')
+  .addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const error = document.querySelector('.registration-error');
+    error.hidden = true;
+
+    if (!form.reportValidity()) return;
+
+    const values = Object.fromEntries(
+      new FormData(form).entries()
+    );
+
+    if (values.password !== values.confirm_password) {
+      showAuthError(error, 'Passwords do not match.');
+      return;
+    }
+
+    delete values.confirm_password;
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(values)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Registration failed.');
+      }
+
+      form.reset();
+      showLoginPanel('member');
+      alert('Registration successful. You can now sign in.');
+
+    }      } catch (err) {
+      showAuthError(error, err.message || 'Unable to connect to the server.');
+    
+    }
+  });
+
+// FORGOT PASSWORD
+document.querySelector('#forgot-form')
+  .addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const error = document.querySelector('.forgot-error');
+    error.hidden = true;
+
+    if (!form.reportValidity()) return;
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/forgot-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: form.elements.email.value.trim()
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Request failed.');
+      }
+
+      form.reset();
+      showAuthError(
+        error,
+        result.message || 'If the account exists, password reset instructions will be sent.'
+      );
+
+    } catch (error) {
+      showAuthError(error, error.message);
+    }
+  });
+(form => form.addEventListener('submit', event => {
   event.preventDefault();
   const error = form.querySelector('.login-error'); error.hidden = true;
   if (!form.reportValidity()) return;
