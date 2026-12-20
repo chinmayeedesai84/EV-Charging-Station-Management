@@ -176,8 +176,7 @@ const pages = {
             ['payment_date', 'Payment Date'],
             ['payment_method', 'Payment Method'],
             ['payment_status', 'Payment Status']
-            html += `
-`;
+            
         ]
     }
 };
